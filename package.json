@@ -1,0 +1,23 @@
+{
+  "name": "cc-personal-site-gen",
+  "module": "src/server/serve.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "serve": "bun run src/server/serve.ts",
+    "test": "bun test",
+    "redis:up": "docker compose up -d valkey",
+    "redis:down": "docker compose down",
+    "redis:check": "bun run scripts/check-redis.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "marked": "^18.0.5"
+  }
+}

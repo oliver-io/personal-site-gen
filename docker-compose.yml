@@ -1,0 +1,19 @@
+# Local Redis-compatible store for dev and integration tests.
+#
+# One command: `bun run redis:up`   (tear down: `bun run redis:down`)
+#
+# Image choice (AD-2 in docs/todo/_tasks.md): valkey/valkey-bundle is Valkey 8
+# plus the official valkey-bloom module, so its command surface (BF.* etc.)
+# matches what ElastiCache Serverless Valkey offers — letting Phase 3 verify
+# bloom-filter parity against the same engine family we deploy on.
+services:
+  valkey:
+    image: valkey/valkey-bundle:8.1
+    container_name: personal-site-valkey
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

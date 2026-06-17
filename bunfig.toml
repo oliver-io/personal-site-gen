@@ -1,0 +1,5 @@
+# Test runner configuration. The preload builds a fresh dist/ before the
+# integration suite runs (the suite asserts on the built site — see
+# tests/preload.ts and tests/README.md).
+[test]
+preload = ["./tests/preload.ts"]

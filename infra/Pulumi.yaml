@@ -1,0 +1,10 @@
+name: personal-site
+description: >-
+  oliver-io.dev — private S3 + CloudFront static site with a Bun-native
+  Docker Lambda hit counter backed by ElastiCache Serverless (Valkey).
+  Phase 5 IaC; deployed in Phase 6.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: bun
+main: index.ts

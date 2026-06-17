@@ -1,0 +1,45 @@
+# dependencies (bun install)
+node_modules
+
+# output
+out
+dist
+*.tgz
+
+# code coverage
+coverage
+*.lcov
+
+# logs
+logs
+*.log
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Pulumi local state backend + build artifacts (never committed; Standing Order 7)
+.pulumi-state/
+infra/bin
+
+# Claude Code local (per-machine) settings
+.claude/settings.local.json
+
+# dotenv environment variable files
+.env
+.env.txt
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+
+# Playwright MCP scratch (accessibility-tree snapshots from live test runs)
+.playwright-mcp/
+
+# IntelliJ based IDEs
+.idea
+
+# Finder (MacOS) folder config
+.DS_Store
